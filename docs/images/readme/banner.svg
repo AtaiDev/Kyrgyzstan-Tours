@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 440" width="1280" height="440" role="img" aria-label="Kyrgyzstan Tours — горы, озёра и кочевые традиции">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#050b16"/>
+      <stop offset="0.42" stop-color="#10213a"/>
+      <stop offset="0.72" stop-color="#2d4261"/>
+      <stop offset="1" stop-color="#c99a64"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffe7c2"/>
+      <stop offset="0.55" stop-color="#e8c393"/>
+      <stop offset="1" stop-color="#e8c393" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="halo" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffd59a" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#ffd59a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="far" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4b6386"/>
+      <stop offset="1" stop-color="#26385a"/>
+    </linearGradient>
+    <linearGradient id="mid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#22385a"/>
+      <stop offset="1" stop-color="#14233b"/>
+    </linearGradient>
+    <linearGradient id="near" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0f1c31"/>
+      <stop offset="1" stop-color="#08111f"/>
+    </linearGradient>
+    <linearGradient id="lake" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2f6e78"/>
+      <stop offset="1" stop-color="#0a1626"/>
+    </linearGradient>
+    <linearGradient id="fade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#050b16" stop-opacity="0.92"/>
+      <stop offset="0.48" stop-color="#050b16" stop-opacity="0.35"/>
+      <stop offset="0.75" stop-color="#050b16" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="soft" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
+    <clipPath id="frame"><rect width="1280" height="440" rx="28"/></clipPath>
+    <style>
+      .tw { animation: tw 4.5s ease-in-out infinite; }
+      .tw:nth-child(3n) { animation-delay: -1.6s; animation-duration: 6s; }
+      .tw:nth-child(4n) { animation-delay: -3.1s; animation-duration: 5.2s; }
+      @keyframes tw { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
+      .glow { animation: glow 7s ease-in-out infinite; transform-origin: 1010px 168px; }
+      @keyframes glow { 0%, 100% { opacity: 0.75; transform: scale(1); } 50% { opacity: 1; transform: scale(1.08); } }
+      .cloud { animation: drift 70s linear infinite; }
+      .cloud.c2 { animation-duration: 95s; animation-delay: -40s; }
+      .cloud.c3 { animation-duration: 120s; animation-delay: -75s; }
+      @keyframes drift { from { transform: translateX(-420px); } to { transform: translateX(1500px); } }
+      .far { animation: sway 22s ease-in-out infinite alternate; }
+      .mid { animation: sway 18s ease-in-out infinite alternate-reverse; }
+      .near { animation: swayNear 16s ease-in-out infinite alternate; }
+      @keyframes sway { from { transform: translateX(-14px); } to { transform: translateX(14px); } }
+      @keyframes swayNear { from { transform: translateX(-24px); } to { transform: translateX(24px); } }
+      .ripple { animation: ripple 5s ease-in-out infinite; }
+      .ripple:nth-of-type(2n) { animation-delay: -2.4s; }
+      @keyframes ripple { 0%, 100% { opacity: 0.15; transform: translateX(0); } 50% { opacity: 0.6; transform: translateX(18px); } }
+      .rise { opacity: 0; animation: rise 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+      .r2 { animation-delay: 0.25s; } .r3 { animation-delay: 0.5s; } .r4 { animation-delay: 0.75s; }
+      @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+      .title { font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif; font-weight: 600; }
+      .sans { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } .rise { opacity: 1; } }
+    </style>
+  </defs>
+
+  <g clip-path="url(#frame)">
+    <rect width="1280" height="440" fill="url(#sky)"/>
+
+    <g fill="#f4ead8">
+      <circle class="tw" cx="96" cy="48" r="1.4"/><circle class="tw" cx="182" cy="96" r="1.1"/><circle class="tw" cx="248" cy="34" r="1.6"/>
+      <circle class="tw" cx="332" cy="74" r="1.2"/><circle class="tw" cx="418" cy="28" r="1.5"/><circle class="tw" cx="488" cy="88" r="1"/>
+      <circle class="tw" cx="560" cy="52" r="1.3"/><circle class="tw" cx="634" cy="22" r="1.1"/><circle class="tw" cx="706" cy="70" r="1.6"/>
+      <circle class="tw" cx="772" cy="40" r="1.2"/><circle class="tw" cx="846" cy="92" r="1"/><circle class="tw" cx="902" cy="30" r="1.4"/>
+      <circle class="tw" cx="1084" cy="44" r="1.2"/><circle class="tw" cx="1150" cy="86" r="1.5"/><circle class="tw" cx="1216" cy="36" r="1.1"/>
+      <circle class="tw" cx="1250" cy="112" r="1.3"/><circle class="tw" cx="64" cy="132" r="1"/><circle class="tw" cx="292" cy="140" r="1.2"/>
+      <circle class="tw" cx="604" cy="124" r="1"/><circle class="tw" cx="1188" cy="150" r="1"/>
+    </g>
+
+    <g class="glow">
+      <circle cx="1010" cy="168" r="120" fill="url(#halo)"/>
+      <circle cx="1010" cy="168" r="38" fill="url(#sun)"/>
+    </g>
+
+    <g fill="#f3e3cb" opacity="0.32" filter="url(#soft)">
+      <g class="cloud"><ellipse cx="160" cy="132" rx="150" ry="22"/><ellipse cx="250" cy="122" rx="90" ry="18"/></g>
+      <g class="cloud c2"><ellipse cx="120" cy="196" rx="190" ry="20"/><ellipse cx="220" cy="186" rx="100" ry="16"/></g>
+      <g class="cloud c3"><ellipse cx="200" cy="86" rx="120" ry="14"/></g>
+    </g>
+
+    <path class="far" fill="url(#far)" d="M-60 300 L0 270 L60 286 L130 236 L190 262 L262 210 L330 248 L392 222 L452 256 L530 196 L596 238 L668 206 L742 246 L812 190 L880 232 L946 214 L1012 246 L1082 198 L1150 240 L1214 216 L1280 244 L1340 228 L1340 440 L-60 440 Z"/>
+    <g class="mid">
+      <path fill="url(#mid)" d="M-60 340 L30 296 L96 318 L176 254 L248 300 L318 266 L392 316 L470 240 L548 298 L626 272 L700 318 L786 246 L862 292 L934 262 L1014 310 L1092 250 L1170 300 L1240 276 L1340 314 L1340 440 L-60 440 Z"/>
+      <path fill="#e9eef4" opacity="0.85" d="M176 254 L196 270 L184 268 L170 278 L160 268 Z M470 240 L494 260 L480 256 L466 268 L452 256 Z M786 246 L808 264 L794 262 L780 272 L768 262 Z M1092 250 L1114 268 L1100 265 L1086 276 L1074 266 Z"/>
+    </g>
+    <path class="near" fill="url(#near)" d="M-60 380 L60 342 L150 362 L250 322 L350 360 L450 330 L560 372 L660 338 L760 368 L860 334 L960 366 L1060 340 L1160 372 L1260 344 L1340 362 L1340 440 L-60 440 Z"/>
+
+    <rect y="392" width="1280" height="48" fill="url(#lake)" opacity="0.9"/>
+    <g stroke="#9fe3d8" stroke-width="2" stroke-linecap="round">
+      <line class="ripple" x1="820" y1="408" x2="900" y2="408"/>
+      <line class="ripple" x1="960" y1="420" x2="1060" y2="420"/>
+      <line class="ripple" x1="1100" y1="404" x2="1160" y2="404"/>
+      <line class="ripple" x1="700" y1="426" x2="760" y2="426"/>
+    </g>
+
+    <rect width="1280" height="440" fill="url(#fade)"/>
+
+    <g transform="translate(92 118)">
+      <g class="rise">
+        <circle cx="34" cy="34" r="31" fill="none" stroke="#d4b07a" stroke-width="3"/>
+        <clipPath id="mark"><circle cx="34" cy="34" r="29.5"/></clipPath>
+        <g clip-path="url(#mark)">
+          <circle cx="48" cy="20" r="5" fill="#d4b07a"/>
+          <path d="M0 56 L22 24 L32 36 L43 21 L70 56 L70 70 L0 70 Z" fill="#f7f2ea"/>
+          <path d="M22 24 L27.6 32 L24.2 30.4 L21.6 33 L18.8 30.8 Z M43 21 L48.6 29 L45.6 27.8 L42.6 30.2 L39.4 28.2 Z" fill="#4fc7b8"/>
+          <path d="M8 62 C 20 50, 36 57, 52 48" fill="none" stroke="#4fc7b8" stroke-width="3.4" stroke-linecap="round"/>
+        </g>
+      </g>
+      <text class="title rise r2" x="0" y="146" font-size="84" fill="#f7f2ea" letter-spacing="-1">Kyrgyzstan</text>
+      <text class="sans rise r3" x="4" y="188" font-size="19" font-weight="700" fill="#e8c393" letter-spacing="13">TOURS</text>
+      <text class="sans rise r4" x="4" y="236" font-size="19" fill="#d7dfea" opacity="0.88">Горы · озёра · кочевые традиции</text>
+    </g>
+  </g>
+  <rect x="0.75" y="0.75" width="1278.5" height="438.5" rx="27.5" fill="none" stroke="#e8c393" stroke-opacity="0.25" stroke-width="1.5"/>
+</svg>
