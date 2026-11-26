@@ -361,6 +361,11 @@ export const ky: Dictionary = {
     "a11y.closeGallery": "Галереяны жабуу",
     "a11y.rating": "5тен {rating} баа",
     "a11y.selectRating": "5тен {rating}",
+    "a11y.carousel": "Карусель",
+    "a11y.slide": "Слайд",
+    "a11y.slideOf": "{total} слайддын {index}-си",
+    "a11y.pauseSlides": "Слайд-шоуну токтотуу",
+    "a11y.playSlides": "Слайд-шоуну иштетүү",
   },
   plurals: {
     days: { one: "{count} күн", other: "{count} күн" },

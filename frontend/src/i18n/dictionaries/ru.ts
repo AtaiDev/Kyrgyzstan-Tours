@@ -361,6 +361,11 @@ export const ru: Dictionary = {
     "a11y.closeGallery": "Закрыть галерею",
     "a11y.rating": "Оценка {rating} из 5",
     "a11y.selectRating": "{rating} из 5",
+    "a11y.carousel": "Карусель",
+    "a11y.slide": "Слайд",
+    "a11y.slideOf": "Слайд {index} из {total}",
+    "a11y.pauseSlides": "Остановить слайд-шоу",
+    "a11y.playSlides": "Запустить слайд-шоу",
   },
   plurals: {
     days: { one: "{count} день", few: "{count} дня", many: "{count} дней", other: "{count} дня" },

@@ -1,5 +1,6 @@
 HOME_SECTION_KEYS = (
     "hero",
+    "winter",
     "regions",
     "journey",
     "destinations",

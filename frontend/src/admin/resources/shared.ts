@@ -37,6 +37,7 @@ export const ATTRACTION_KIND_OPTIONS = [
 
 export const SECTION_LABELS: Record<string, string> = {
   hero: "Первый экран",
+  winter: "Хиты зимы (слайдер)",
   regions: "Карта областей",
   journey: "3D-путешествие",
   destinations: "Популярные направления",

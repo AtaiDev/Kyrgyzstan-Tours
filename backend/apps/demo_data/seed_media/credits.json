@@ -478,5 +478,53 @@
     "license_url": "https://creativecommons.org/licenses/by/3.0/",
     "source_url": "https://www.youtube.com/watch?v=Ys3S2Rw5Cb4",
     "description": "Edited from two YouTube videos published by their authors under CC BY 3.0: Ivan Turkovskii — https://www.youtube.com/watch?v=Ys3S2Rw5Cb4 (0:04–0:11, 1:25–1:31; channel youtube.com/channel/UCfaIv5HzEazYPUjQL7scDOA) and Matt Cheok — https://www.youtube.com/watch?v=xjxoYlDiXy8 (7:46–7:49, 7:52–7:55, 7:59–8:02). Native 4K sources; the Turkovskii shots are cropped to remove the burned-in watermark. Colour graded, trimmed and joined with cross-fades into a seamless loop; no audio."
+  },
+  "winter_spruce_peaks": {
+    "title": "Winter in Ala Archa National Park.jpg",
+    "author": "Vilya Shoni",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Winter_in_Ala_Archa_National_Park.jpg",
+    "description": "Winter in Ala-Archa National Park, Chuy region, Kyrgyzstan"
+  },
+  "winter_chunkurchak_lift": {
+    "title": "Горнолыжная база Чункурчак.jpg",
+    "author": "Timjusup",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:%D0%93%D0%BE%D1%80%D0%BD%D0%BE%D0%BB%D1%8B%D0%B6%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B0%D0%B7%D0%B0_%D0%A7%D1%83%D0%BD%D0%BA%D1%83%D1%80%D1%87%D0%B0%D0%BA.jpg",
+    "description": "Чуңкурчак заказниги: Чүй облусу, Аламүдүн району"
+  },
+  "winter_ala_archa_gorge": {
+    "title": "Ala-Archa in winter.jpg",
+    "author": "Nuraikaaah",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Ala-Archa_in_winter.jpg",
+    "description": "Ala-Archa National Park: Chuy Region"
+  },
+  "winter_snowboard_spruce": {
+    "title": "Ebbetts Pass Scenic Byway - Carving through Powder - NARA - 7718123.jpg",
+    "author": "U.S. National Archives and Records Administration",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Ebbetts_Pass_Scenic_Byway_-_Carving_through_Powder_-_NARA_-_7718123.jpg",
+    "description": "Scope and content: The original finding aid described this photograph as: Original Caption: Bear Valley Mountain Resort's snow is great for carving. Location: B"
+  },
+  "winter_ski_powder": {
+    "title": "20191001-FS-UWC-EG-Powder Shot (48937591628).jpg",
+    "author": "Intermountain Forest Service, USDA Region 4",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source_url": "https://commons.wikimedia.org/wiki/File:20191001-FS-UWC-EG-Powder_Shot_(48937591628).jpg",
+    "description": "Powder shot during a backcountry ski tour located on Rodeo Ridge, east of Ogden on the Uinta-Wasatch-Cache National Forest in Utah. Forest Service photo by Eric"
+  },
+  "winter_snowboard_flight": {
+    "title": "Snowboarder in flight (Tannheim, Austria).jpg",
+    "author": "Sören from Germany",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Snowboarder_in_flight_(Tannheim,_Austria).jpg",
+    "description": "Snowboarder in Tannheim, Austria. Cropped to 3:2."
   }
 }

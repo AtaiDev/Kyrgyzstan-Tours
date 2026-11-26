@@ -43,3 +43,30 @@ class SeederTests(TestCase):
         self.assertEqual(str(Tour.objects.get(slug="ala-kul-trek").price), "999.00")
         self.run_seeder(force=True)
         self.assertEqual(str(Tour.objects.get(slug="ala-kul-trek").price), "390.00")
+
+    def test_new_blocks_are_added_after_their_predecessor_once(self):
+        self.run_seeder()
+        home = PageSection.objects.filter(page=PageSection.Page.HOME)
+        home.filter(key="winter").delete()
+        # The admin has swapped the first screen with another block and hidden one; neither change may be undone.
+        journey_position = home.get(key="journey").position
+        home.filter(key="journey").update(position=home.get(key="hero").position)
+        home.filter(key="hero").update(position=journey_position)
+        home.filter(key="regions").update(is_visible=False)
+        seeder = DemoSeeder(log=lambda *args: None, with_media=False)
+
+        self.assertEqual(seeder.add_missing_sections(), ["home/winter"])
+        positions = dict(home.values_list("key", "position"))
+        self.assertEqual(positions["winter"], positions["hero"] + 1)
+        self.assertEqual(len(set(positions.values())), len(positions))
+        winter = home.get(key="winter")
+        self.assertEqual(winter.items.count(), 6)
+        self.assertEqual(winter.items.first().missing_languages(), [])
+        self.assertFalse(home.get(key="regions").is_visible)
+
+        self.assertEqual(seeder.add_missing_sections(), [])
+        self.assertEqual(home.filter(key="winter").count(), 1)
+
+    def test_empty_site_gets_no_partial_sections(self):
+        self.assertEqual(DemoSeeder(log=lambda *args: None, with_media=False).add_missing_sections(), [])
+        self.assertFalse(PageSection.objects.exists())

@@ -289,6 +289,37 @@ MEDIA = {
         "en": "Pack horses in a high mountain valley",
         "ky": "Бийик тоо өрөөнүндөгү жүк артылган аттар",
     }),
+    # Winter slider under the first screen of the home page.
+    "winter_snowboard_spruce": ("sections", {
+        "ru": "Сноубордист в облаке снежной пыли среди заснеженных елей",
+        "en": "A snowboarder carving through powder among snow-laden spruces",
+        "ky": "Кар баскан карагайлардын арасында кар чаңын көтөргөн сноубордчу",
+    }),
+    "winter_ski_powder": ("sections", {
+        "ru": "Лыжник поднимает облако пушистого снега на спуске по целине",
+        "en": "A skier sending up a cloud of powder on an off-piste descent",
+        "ky": "Таза кардан түшүп бара жатып, жумшак кар булутун көтөргөн лыжачы",
+    }),
+    "winter_snowboard_flight": ("sections", {
+        "ru": "Сноубордист в прыжке над заснеженным еловым лесом",
+        "en": "A snowboarder in mid-air above a snowy spruce forest",
+        "ky": "Кар баскан карагай токоюнун үстүндө секирген сноубордчу",
+    }),
+    "winter_spruce_peaks": ("sections", {
+        "ru": "Тянь-шаньские ели и заснеженные вершины в лучах заката",
+        "en": "Tian Shan spruces and snowy peaks lit by the setting sun",
+        "ky": "Күн батардагы Тянь-Шань карагайлары жана кар баскан чокулар",
+    }),
+    "winter_chunkurchak_lift": ("sections", {
+        "ru": "Кресельный подъёмник над трассой горнолыжной базы Чункурчак",
+        "en": "A chairlift above a run at the Chunkurchak ski base",
+        "ky": "Чуңкурчак тоо лыжа базасындагы трассанын үстүндөгү кресло-лифт",
+    }),
+    "winter_ala_archa_gorge": ("sections", {
+        "ru": "Заснеженное ущелье Ала-Арча и ледниковые вершины",
+        "en": "The snowy Ala-Archa gorge and glaciated peaks",
+        "ky": "Кар баскан Ала-Арча капчыгайы жана мөңгүлүү чокулар",
+    }),
 }
 
 VIDEOS = {

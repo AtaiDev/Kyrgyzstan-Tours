@@ -322,3 +322,51 @@
   text-shadow: none;
   filter: drop-shadow(0 2px 14px rgb(0 0 0 / 0.55));
 }
+
+/* Winter slider on the home page. The active slide's progress bar is the autoplay timer: WinterSection advances on
+   its animationend and pauses the slideshow by pausing these animations. */
+@keyframes winter-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes winter-ring {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes winter-kenburns {
+  from {
+    transform: scale(1.12) translate3d(1.2%, 0.8%, 0);
+  }
+  to {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+.winter-progress {
+  transform-origin: left center;
+  animation-name: winter-progress;
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+}
+
+.winter-ring {
+  stroke-dashoffset: 100;
+  animation-name: winter-ring;
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+}
+
+.winter-kenburns {
+  animation: winter-kenburns 11s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  will-change: transform;
+}

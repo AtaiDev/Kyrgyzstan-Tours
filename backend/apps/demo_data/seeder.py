@@ -4,6 +4,7 @@ from pathlib import Path
 
 from django.core.files.base import ContentFile
 from django.db import transaction
+from django.db.models import F
 from django.utils.dateparse import parse_date, parse_datetime
 
 from apps.accounts.roles import ensure_roles
@@ -84,7 +85,8 @@ class DemoSeeder:
         for label, (created, existing) in self.counters.items():
             self.log(f"{label}: {created} created, {existing} already present")
 
-    def seed_media(self):
+    def seed_media(self, keys=None):
+        """Imports the demo photos and videos; `keys` limits the import to those media keys."""
         if not self.with_media:
             return
         credits = json.loads((SEED_MEDIA_DIR / "credits.json").read_text(encoding="utf-8"))
@@ -94,6 +96,8 @@ class DemoSeeder:
             for key, (folder, filename, alt, caption) in media.VIDEOS.items()
         ]
         for key, folder, alt, caption, name, kind in entries:
+            if keys is not None and key not in keys:
+                continue
             source = SEED_MEDIA_DIR / name
             asset = MediaAsset.objects.filter(original_name=name, is_demo=True).first()
             created = asset is None
@@ -523,36 +527,71 @@ class DemoSeeder:
 
     def seed_sections(self, page, sections, section_items):
         for index, data in enumerate(sections):
-            section, changed = self.upsert(
-                PageSection,
-                {"page": page, "key": data["key"]},
-                {
-                    "position": index,
-                    "background": self.asset(data.get("background")),
-                    "background_video": self.asset(data.get("background_video")),
-                    "background_video_light": self.asset(data.get("background_video_light")),
-                    "primary_link": data.get("primary_link", ""),
-                    "secondary_link": data.get("secondary_link", ""),
-                    "items_limit": data.get("items_limit", 6),
-                },
-                data["tr"],
-                label=f"{page} sections",
-            )
-            if changed and data["key"] in section_items:
-                section.items.all().delete()
-                for position, item in enumerate(section_items[data["key"]]):
-                    section_item = SectionItem.objects.create(
-                        section=section,
-                        position=position,
-                        icon=item.get("icon", ""),
-                        image=self.asset(item.get("image")),
-                        link=item.get("link", ""),
-                        value=item.get("value", ""),
-                    )
-                    save_translations(
-                        section_item,
-                        {
-                            language: dict(zip(("title", "text", "label"), item["tr"][language]))
-                            for language in LANGUAGES
-                        },
-                    )
+            self.seed_section(page, data, index, section_items)
+
+    def seed_section(self, page, data, position, section_items):
+        section, changed = self.upsert(
+            PageSection,
+            {"page": page, "key": data["key"]},
+            {
+                "position": position,
+                "background": self.asset(data.get("background")),
+                "background_video": self.asset(data.get("background_video")),
+                "background_video_light": self.asset(data.get("background_video_light")),
+                "primary_link": data.get("primary_link", ""),
+                "secondary_link": data.get("secondary_link", ""),
+                "items_limit": data.get("items_limit", 6),
+            },
+            data["tr"],
+            label=f"{page} sections",
+        )
+        if changed and data["key"] in section_items:
+            section.items.all().delete()
+            for index, item in enumerate(section_items[data["key"]]):
+                section_item = SectionItem.objects.create(
+                    section=section,
+                    position=index,
+                    icon=item.get("icon", ""),
+                    image=self.asset(item.get("image")),
+                    link=item.get("link", ""),
+                    value=item.get("value", ""),
+                )
+                save_translations(
+                    section_item,
+                    {language: dict(zip(("title", "text", "label"), item["tr"][language])) for language in LANGUAGES},
+                )
+        return section
+
+    def add_missing_sections(self):
+        """Adds the blocks a newer version introduced to a site that already has content.
+
+        Sections can't be created or deleted in the admin, so a key that is missing from a filled page has simply
+        never been created there. Each new block gets its demo texts, items and photos and is placed right after
+        the block that precedes it in the demo order, wherever the admin has moved that one; nothing else changes.
+        """
+        pages = (
+            (PageSection.Page.HOME, site.HOME_SECTIONS, site.HOME_SECTION_ITEMS),
+            (PageSection.Page.ABOUT, site.ABOUT_SECTIONS, site.ABOUT_SECTION_ITEMS),
+        )
+        added = []
+        with transaction.atomic():
+            for page, sections, section_items in pages:
+                existing = {section.key: section for section in PageSection.objects.filter(page=page)}
+                if not existing:
+                    continue
+                order = [data["key"] for data in sections]
+                for index, data in enumerate(sections):
+                    if data["key"] in existing:
+                        continue
+                    media_keys = {data.get(name) for name in ("background", "background_video", "background_video_light")}
+                    media_keys |= {item.get("image") for item in section_items.get(data["key"], [])}
+                    self.seed_media(media_keys - {None})
+                    previous = next((existing[key] for key in reversed(order[:index]) if key in existing), None)
+                    position = previous.position + 1 if previous else 0
+                    PageSection.objects.filter(page=page, position__gte=position).update(position=F("position") + 1)
+                    for section in existing.values():
+                        if section.position >= position:
+                            section.position += 1
+                    existing[data["key"]] = self.seed_section(page, data, position, section_items)
+                    added.append(f"{page}/{data['key']}")
+        return added

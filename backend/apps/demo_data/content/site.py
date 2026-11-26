@@ -67,6 +67,18 @@ HOME_SECTIONS = [
         ),
     },
     {
+        # Slider of the season's most booked trips right under the first screen; every slide is a section item.
+        "key": "winter",
+        "primary_link": "/tours?season=winter",
+        "secondary_link": "/tours?season=winter",
+        "items_limit": 6,
+        "tr": tr(
+            section_text("Хиты зимнего сезона", "Горнолыжный Кыргызстан", "Каракол, фрирайд в Тянь-Шане и склоны рядом с Бишкеком — зимние поездки, которые наши гости бронируют чаще всего. Сухой лёгкий снег, ели вдоль трасс и простор на каждом склоне.", "", "Все зимние туры", "Подробнее"),
+            section_text("Winter favourites", "Ski Kyrgyzstan", "Karakol, Tian Shan freeride and slopes close to Bishkek — the winter trips our guests book most often. Dry, light snow, spruces along the runs and plenty of room on every slope.", "", "All winter tours", "Learn more"),
+            section_text("Кыштын хиттери", "Кыргызстандагы тоо лыжа", "Каракол, Тянь-Шандагы фрирайд жана Бишкектин жанындагы капталдар — конокторубуз эң көп брондогон кышкы сапарлар. Кургак жеңил кар, трассалардын боюндагы карагайлар жана ар бир капталда кенен орун.", "", "Бардык кышкы турлар", "Кененирээк"),
+        ),
+    },
+    {
         "key": "regions",
         "primary_link": "/destinations",
         "tr": tr(
@@ -214,6 +226,38 @@ HOME_SECTION_ITEMS = {
         {"icon": "waves", "value": "1600", "tr": tr(("метров — высота Иссык-Куля", "", ""), ("metres — altitude of Issyk-Kul", "", ""), ("метр — Ысык-Көлдүн бийиктиги", "", ""))},
         {"icon": "snowflake", "value": "8000+", "tr": tr(("ледников в горах страны", "", ""), ("glaciers in the mountains", "", ""), ("өлкөнүн тоолорундагы мөңгүлөр", "", ""))},
         {"icon": "mountain", "value": "90%+", "tr": tr(("территории — горы", "", ""), ("of the country is mountains", "", ""), ("аймагынын тоолор", "", ""))},
+    ],
+    "winter": [
+        {"icon": "mountain-snow", "image": "winter_snowboard_spruce", "link": "/destinations/karakol", "tr": tr(
+            ("Горнолыжная база Каракол", "Самый известный горнолыжный курорт страны: больше 20 км трасс, спуски среди тянь-шаньских елей и верхняя точка на высоте 3040 м. Сезон — с декабря по апрель.", "Хит сезона"),
+            ("Karakol Ski Base", "The country's best-known ski resort: more than 20 km of runs, descents through Tian Shan spruce forest and a top station at 3,040 m. The season runs from December to April.", "Season favourite"),
+            ("Каракол тоо лыжа базасы", "Өлкөнүн эң белгилүү тоо лыжа курорту: 20 кмден ашык трасса, Тянь-Шань карагайларынын арасынан түшүүлөр жана 3040 м бийиктиктеги эң жогорку чекит. Мезгил декабрдан апрелге чейин.", "Мезгилдин хити"),
+        )},
+        {"icon": "compass", "image": "winter_ski_powder", "link": "/tours?style=winter", "tr": tr(
+            ("Фрирайд и ски-тур", "Целина вместо очередей: Джыргалан, склоны вокруг Каракола и долина Суусамыр. Ведём с горными гидами, лавинным снаряжением и трансфером до старта.", "Для опытных"),
+            ("Freeride and ski touring", "Untracked powder instead of lift queues: Jyrgalan, the slopes around Karakol and the Suusamyr valley. Trips run with mountain guides, avalanche gear and a transfer to the start.", "For experienced riders"),
+            ("Фрирайд жана ски-тур", "Кезектин ордуна таза кар: Жыргалаң, Караколдун тегерегиндеги капталдар жана Суусамыр өрөөнү. Тоо гиддери, көчкүдөн коргоочу шаймандар жана стартка чейин трансфер менен.", "Тажрыйбалуулар үчүн"),
+        )},
+        {"icon": "sparkles", "image": "winter_snowboard_flight", "link": "/tours?season=winter", "tr": tr(
+            ("Сноуборд в Тянь-Шане", "Широкие склоны, естественные трамплины и сухой снег, который держится до весны. В Караколе и на базах под Бишкеком есть прокат досок и инструкторы для новичков.", "Для райдеров"),
+            ("Snowboarding in the Tian Shan", "Wide slopes, natural kickers and dry snow that lasts into spring. Karakol and the bases near Bishkek offer board hire and instructors for beginners.", "For riders"),
+            ("Тянь-Шанда сноуборд", "Кенен капталдар, табигый трамплиндер жана жазга чейин сакталган кургак кар. Караколдо жана Бишкектин жанындагы базаларда такта ижарасы жана жаңы баштагандар үчүн инструкторлор бар.", "Райдерлер үчүн"),
+        )},
+        {"icon": "users", "image": "winter_chunkurchak_lift", "link": "/destinations/bishkek", "tr": tr(
+            ("Чункурчак — склоны рядом с Бишкеком", "Кресельный подъёмник, широкие трассы и прокат снаряжения примерно в 40 минутах от столицы. Идеально для выходных, новичков и катания всей семьёй.", "На выходные"),
+            ("Chunkurchak — slopes near Bishkek", "A chairlift, wide runs and equipment hire about 40 minutes from the capital. Perfect for a weekend, for beginners and for skiing with the whole family.", "Weekend pick"),
+            ("Чуңкурчак — Бишкектин жанындагы капталдар", "Борбор калаадан 40 мүнөттөй жерде кресло-лифт, кенен трассалар жана шайман ижарасы. Дем алыш күндөргө, жаңы баштагандарга жана бүт үй-бүлө менен лыжа тебүүгө ылайыктуу.", "Дем алышка"),
+        )},
+        {"icon": "footprints", "image": "winter_ala_archa_gorge", "link": "/attractions/ala-archa-national-park", "tr": tr(
+            ("Ала-Арча зимой", "Однодневный выезд из Бишкека в снежное ущелье национального парка: прогулки на снегоступах, замёрзшие водопады и виды на ледниковые вершины.", "Однодневный тур"),
+            ("Ala-Archa in winter", "A day trip from Bishkek into the snowy gorge of the national park: snowshoe walks, frozen waterfalls and views of glaciated peaks.", "Day trip"),
+            ("Кышкы Ала-Арча", "Бишкектен улуттук парктын кардуу капчыгайына бир күндүк сапар: снегоступ менен сейилдөө, тоңгон шаркыратмалар жана мөңгүлүү чокулардын көрүнүшү.", "Бир күндүк тур"),
+        )},
+        {"icon": "waves", "image": "winter_spruce_peaks", "link": "/tours?season=winter", "tr": tr(
+            ("Лыжи и горячие источники", "Неделя в Караколе: дни на склонах, термальные источники Алтын-Арашана и Ак-Суу и зимний Иссык-Куль, который не замерзает даже в сильный мороз.", "Тур под ключ"),
+            ("Skiing and hot springs", "A week in Karakol: days on the slopes, the thermal springs of Altyn-Arashan and Ak-Suu, and winter Issyk-Kul, which does not freeze even in hard frost.", "Complete package"),
+            ("Лыжа жана ысык булактар", "Караколдо бир апта: капталдарда өткөн күндөр, Алтын-Арашан менен Ак-Суунун жылуу булактары жана катуу суукта да тоңбогон кышкы Ысык-Көл.", "Даяр тур"),
+        )},
     ],
     "culture": [
         {"icon": "tent", "image": "yurt_tunduk", "link": "/blog/life-in-a-yurt", "tr": tr(("Юрта и тюндюк", "Купол юрты — символ дома, изображённый на флаге Кыргызстана.", ""), ("Yurt and tunduk", "The crown of the yurt — a symbol of home pictured on the national flag.", ""), ("Боз үй жана түндүк", "Боз үйдүн түндүгү — Кыргызстандын желегиндеги үйдүн символу.", ""))},

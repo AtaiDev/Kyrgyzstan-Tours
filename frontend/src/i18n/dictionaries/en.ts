@@ -358,6 +358,11 @@ export const enMessages = {
   "a11y.closeGallery": "Close gallery",
   "a11y.rating": "Rated {rating} out of 5",
   "a11y.selectRating": "{rating} out of 5",
+  "a11y.carousel": "Carousel",
+  "a11y.slide": "Slide",
+  "a11y.slideOf": "Slide {index} of {total}",
+  "a11y.pauseSlides": "Pause the slideshow",
+  "a11y.playSlides": "Play the slideshow",
 } as const;
 
 export type MessageKey = keyof typeof enMessages;

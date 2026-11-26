@@ -378,12 +378,25 @@ interface SectionCapabilities {
   items?: boolean;
   itemImages?: boolean;
   source?: string;
+  /** Block-specific explanation of the buttons and of the items, shown above those form sections. */
+  buttonsHint?: string;
+  itemsHint?: string;
 }
 
 const ALL_CAPABILITIES: SectionCapabilities = { subtitle: true, body: true, primary: true, secondary: true, limit: true, background: true, video: true, items: true, itemImages: true };
 
 const SECTION_CAPABILITIES: Record<string, SectionCapabilities> = {
   hero: { subtitle: true, primary: true, secondary: true, limit: true, background: true, video: true, items: true },
+  winter: {
+    subtitle: true,
+    primary: true,
+    secondary: true,
+    limit: true,
+    items: true,
+    itemImages: true,
+    buttonsHint: "Основная кнопка стоит рядом с заголовком блока. Текст второй кнопки — надпись кнопки на каждом слайде (например «Подробнее»); ссылка второй кнопки нужна для слайдов без своей ссылки.",
+    itemsHint: "Каждый элемент — слайд. Фото: горизонтальное, от 2400 px по ширине, главный объект ближе к центру — на телефоне кадр обрезается по бокам. Подпись — бейдж над заголовком («Хит сезона»), иконка стоит в нём. Число / значение — яркий акцент рядом с бейджем, например «−15%» или «3040 м»; можно оставить пустым. Ссылка — куда ведёт кнопка слайда. Порядок меняется стрелками, лишние слайды можно скрыть.",
+  },
   regions: { subtitle: true, primary: true, source: "Фото, описания и цвета областей меняются в разделе «Области Кыргызстана»." },
   journey: { subtitle: true, primary: true, source: "Маршрут, точки и фото берутся из разделов «Маршруты» и «3D-сцены»." },
   destinations: { subtitle: true, limit: true, source: "Карточки — направления с отметкой «Избранное» в разделе «Направления»; фото — обложка направления." },
@@ -457,6 +470,7 @@ export const sectionsResource: ResourceConfig = {
     },
     {
       title: "Кнопки и ссылки",
+      description: (values) => capabilities(values).buttonsHint,
       when: (values) => can("primary")(values) || can("secondary")(values),
       fields: [
         { type: "text", name: "primary_label", label: "Текст основной кнопки", translated: true, maxLength: 60, when: can("primary") },
@@ -479,7 +493,7 @@ export const sectionsResource: ResourceConfig = {
     },
     {
       title: "Элементы блока",
-      description: ITEMS_DESCRIPTION,
+      description: (values) => capabilities(values).itemsHint ?? ITEMS_DESCRIPTION,
       when: can("items"),
       fields: [{ type: "inline", name: "items", label: "Элементы", itemLabel: "Элемент", itemDefaults: { is_visible: true }, fields: SECTION_ITEM_FIELDS }],
     },

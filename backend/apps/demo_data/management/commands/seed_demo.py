@@ -23,17 +23,20 @@ class Command(BaseCommand):
         parser.add_argument(
             "--if-empty",
             action="store_true",
-            help="Seed only a database without site content. Safe on every start: records deleted in the admin "
-            "are not brought back.",
+            help="Seed only a database without site content; a filled one only gets page blocks added in a newer "
+            "version. Safe on every start: records deleted in the admin are not brought back.",
         )
 
     def handle(self, *args, **options):
+        seeder = DemoSeeder(force=options["force"], log=self.stdout.write, with_media=not options["skip_media"])
         if options["if_empty"]:
             from apps.site_content.models import PageSection
 
             if PageSection.objects.exists():
+                added = seeder.add_missing_sections()
+                if added:
+                    self.stdout.write(self.style.SUCCESS(f"New page blocks added: {', '.join(added)}."))
                 self.stdout.write("Site content already present: demo seed skipped.")
                 return
-        seeder = DemoSeeder(force=options["force"], log=self.stdout.write, with_media=not options["skip_media"])
         seeder.run()
         self.stdout.write(self.style.SUCCESS("Demo content is ready."))

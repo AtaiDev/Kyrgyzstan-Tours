@@ -16,9 +16,11 @@ import {
   NewsletterSection,
   TestimonialsSection,
 } from "./StorySections";
+import { WinterSection } from "./WinterSection";
 
 export const HOME_SECTIONS: Record<string, ComponentType<{ section: PageSection }>> = {
   hero: HeroSection,
+  winter: WinterSection,
   regions: RegionsSection,
   journey: JourneySection,
   destinations: DestinationsSection,
